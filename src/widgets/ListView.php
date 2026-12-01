@@ -15,7 +15,7 @@ class ListView extends \portalium\widgets\ListView
         }
 
         if ($this->showFooter) {
-            $this->layout = "{items}<div class='panel-footer d-flex justify-content-between'>" . str_replace('{items}', '', $this->layout) . '</div>';
+            $this->layout = "<div class='grid-container'>{items}</div><div class='panel-footer d-flex justify-content-between'>" . str_replace('{items}', '', $this->layout) . '</div>';
         } else {
             $this->layout = "{items}";
         }

@@ -64,3 +64,19 @@
         }
     });
 })();
+
+// Phones: the side menu is a drawer over the page; a tap outside it closes it and does nothing else.
+(function () {
+    document.addEventListener('click', function (e) {
+        var sidebar = document.getElementById('sidebar');
+        if (!sidebar || window.innerWidth > 768 || !sidebar.classList.contains('drawer-open')) {
+            return;
+        }
+        if (e.target.closest('#sidebar, #sidebar-collapse-mobile')) {
+            return;
+        }
+        e.preventDefault();
+        e.stopPropagation();
+        sidebar.classList.remove('drawer-open');
+    }, true);
+})();

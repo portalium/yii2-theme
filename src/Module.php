@@ -6,6 +6,7 @@ class Module extends \portalium\base\Module
 {
     public static $name = 'Theme';
     
+    public static $icon = 'paint-brush';
     public static function moduleInit()
     {
         self::registerTranslation('theme','@portalium/theme/messages',[
@@ -24,6 +25,9 @@ class Module extends \portalium\base\Module
             ],
             'icon' => [
                 'class' => 'portalium\theme\components\Icon',
+            ],
+            'colorMode' => [
+                'class' => 'portalium\theme\components\ColorMode',
             ],
         ];
     }

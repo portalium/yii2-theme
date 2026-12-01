@@ -1,0 +1,268 @@
+/*
+ * Dark mode for components whose own stylesheets assume a light page (docs/koyu-tema-plani.md):
+ * other Portalium packages' widgets and third-party widgets. Only [data-bs-theme=dark] rules, so light pages do not change.
+ */
+
+/* Workspace switcher and top menu workspace pill (yii2-workspace) */
+[data-bs-theme=dark] .ws-switcher {
+    --ws-border: var(--nv-border);
+    --ws-border-hover: var(--nv-line-strong);
+    --ws-text: var(--nv-text);
+    --ws-muted: var(--nv-muted);
+    --ws-hover: var(--nv-hover-bg);
+}
+
+[data-bs-theme=dark] .ws-switcher-card {
+    background: var(--nv-surface);
+}
+
+[data-bs-theme=dark] .ws-tile-new,
+[data-bs-theme=dark] .ws-switcher-menu .ws-tile-new {
+    border-color: var(--nv-line-strong);
+    color: var(--nv-muted);
+}
+
+[data-bs-theme=dark] .ws-switcher-menu,
+[data-bs-theme=dark] .account-card-menu {
+    box-shadow: 0 12px 32px var(--nv-shadow);
+}
+
+[data-bs-theme=dark] #navbar .workspace-pill .workspace-pill-link {
+    background: var(--nv-surface-muted);
+    border-color: var(--nv-border);
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] #navbar .workspace-pill .workspace-pill-link.show {
+    border-color: var(--nv-line-strong);
+}
+
+/* Notification panel (yii2-notification) */
+[data-bs-theme=dark] .notification-panel {
+    --notification-line: var(--nv-border);
+    --notification-muted: var(--nv-muted);
+    --notification-unread: var(--nv-accent);
+    --notification-hover: var(--nv-hover-bg);
+}
+
+[data-bs-theme=dark] .notification-panel-header,
+[data-bs-theme=dark] .notification-panel-bar {
+    background: var(--nv-surface-muted);
+}
+
+/* Account card at the bottom of the side menu (yii2-site) */
+[data-bs-theme=dark] .account-card-toggle,
+[data-bs-theme=dark] .account-card-menu .dropdown-item,
+[data-bs-theme=dark] .account-card-menu .dropdown-item:hover,
+[data-bs-theme=dark] .account-card-menu .dropdown-item:focus,
+[data-bs-theme=dark] .account-card-menu .dropdown-item:active {
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] .account-card-toggle:hover,
+[data-bs-theme=dark] .account-card-toggle[aria-expanded="true"],
+[data-bs-theme=dark] .account-card-menu .dropdown-item:hover,
+[data-bs-theme=dark] .account-card-menu .dropdown-item:focus,
+[data-bs-theme=dark] .account-card-menu .dropdown-item:active {
+    background: var(--nv-hover-bg);
+}
+
+[data-bs-theme=dark] .account-avatar {
+    background: var(--nv-surface-muted);
+    color: var(--nv-heading);
+}
+
+[data-bs-theme=dark] .account-card-email,
+[data-bs-theme=dark] .account-card-chevron,
+[data-bs-theme=dark] .account-card-menu .dropdown-item i {
+    color: var(--nv-muted);
+}
+
+[data-bs-theme=dark] .account-card-menu {
+    border-color: var(--nv-border);
+}
+
+[data-bs-theme=dark] .account-card-menu .dropdown-divider {
+    border-color: var(--nv-border);
+}
+
+/* Focus rings drawn in brand green */
+[data-bs-theme=dark] .ws-switcher-card:focus-visible,
+[data-bs-theme=dark] .account-card-toggle:focus-visible,
+[data-bs-theme=dark] #notification .notification-toggle:focus-visible,
+[data-bs-theme=dark] #sidebar :focus-visible {
+    outline-color: var(--nv-accent);
+}
+
+/* Select2, Krajee Bootstrap 5 theme (kartik-v/yii2-widget-select2) */
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-selection,
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-dropdown,
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-search--dropdown .select2-search__field,
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-search--inline .select2-search__field {
+    background-color: var(--nv-input-bg);
+    border-color: var(--nv-input-border);
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-selection--single .select2-selection__rendered,
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-results__option {
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-selection__placeholder,
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-results__option[aria-disabled=true] {
+    color: var(--nv-muted);
+}
+
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-results__option[aria-selected=true],
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-results__option--selected {
+    background-color: var(--nv-surface-muted);
+    color: var(--nv-heading);
+}
+
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-results__option--highlighted[aria-selected],
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-results__option--highlighted {
+    background-color: var(--nv-hover-bg);
+    color: var(--nv-heading);
+}
+
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-selection--multiple .select2-selection__choice {
+    background-color: var(--nv-surface-muted);
+    border-color: var(--nv-border);
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] .select2-container--krajee-bs5 .select2-results__group {
+    color: var(--nv-muted);
+}
+
+/* jQuery UI datepicker (yii\jui\DatePicker) */
+[data-bs-theme=dark] .ui-widget-content,
+[data-bs-theme=dark] .ui-datepicker {
+    background: var(--nv-surface);
+    border-color: var(--nv-border);
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] .ui-widget-header {
+    background: var(--nv-surface-muted);
+    border-color: var(--nv-border);
+    color: var(--nv-heading);
+}
+
+[data-bs-theme=dark] .ui-state-default,
+[data-bs-theme=dark] .ui-widget-content .ui-state-default {
+    background: var(--nv-surface-muted);
+    border-color: var(--nv-border);
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] .ui-state-hover,
+[data-bs-theme=dark] .ui-widget-content .ui-state-hover {
+    background: var(--nv-hover-bg);
+    color: var(--nv-heading);
+}
+
+[data-bs-theme=dark] .ui-state-highlight,
+[data-bs-theme=dark] .ui-widget-content .ui-state-highlight {
+    background: var(--nv-surface);
+    border-color: var(--nv-accent);
+    color: var(--nv-accent);
+}
+
+[data-bs-theme=dark] .ui-state-active,
+[data-bs-theme=dark] .ui-widget-content .ui-state-active {
+    background: var(--nv-brand);
+    border-color: var(--nv-brand);
+    color: var(--nv-on-brand);
+}
+
+/* Summernote: the toolbar follows the theme, the editing area stays light because users write content for light pages */
+[data-bs-theme=dark] .note-editor .note-editable {
+    background-color: #ffffff;
+    color: #212529;
+    color-scheme: light;
+}
+
+[data-bs-theme=dark] .note-editor.note-frame,
+[data-bs-theme=dark] .note-editor .note-toolbar,
+[data-bs-theme=dark] .note-editor .note-statusbar {
+    background-color: var(--nv-surface-muted);
+    border-color: var(--nv-border);
+}
+
+/* Kartik file input */
+[data-bs-theme=dark] .file-preview,
+[data-bs-theme=dark] .file-drop-zone,
+[data-bs-theme=dark] .krajee-default.file-preview-frame {
+    background: var(--nv-surface);
+    border-color: var(--nv-border);
+    color: var(--nv-text);
+}
+
+[data-bs-theme=dark] .file-drop-zone-title {
+    color: var(--nv-muted);
+}
+
+/* Content pages: the body is user-written HTML with its own colors, so it stays on a light card */
+[data-bs-theme=dark] .content-body {
+    background: #ffffff;
+    color: #212529;
+    color-scheme: light;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+/* Gradient stat cards (portalium\theme\widgets\StatCard): colors are inline, the accent is passed as a variable */
+[data-bs-theme=dark] .stat-card-gradient {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--stat-card-accent) 28%, var(--nv-surface)), var(--nv-surface)) !important;
+}
+
+[data-bs-theme=dark] .stat-card-gradient .stat-card-title,
+[data-bs-theme=dark] .stat-card-gradient .stat-card-icon {
+    color: color-mix(in srgb, var(--stat-card-accent) 45%, #ffffff) !important;
+}
+
+[data-bs-theme=dark] .stat-card-gradient .stat-card-value {
+    color: color-mix(in srgb, var(--stat-card-accent) 25%, #ffffff) !important;
+}
+
+/* Solid stat cards keep their own hue, tinted down onto the dark surface */
+[data-bs-theme=dark] .stat-card-solid {
+    --stat-card-solid-bg: color-mix(in srgb, var(--stat-card-accent) 32%, var(--nv-surface));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--stat-card-accent) 40%, transparent);
+}
+
+[data-bs-theme=dark] .stat-card-solid .stat-card-solid-icon {
+    color: color-mix(in srgb, var(--stat-card-accent) 55%, #ffffff) !important;
+}
+
+[data-bs-theme=dark] .stat-card-solid .stat-card-solid-text {
+    color: var(--nv-ink) !important;
+}
+
+/* Bootstrap's .table-light and .btn-light stay light in dark mode; keep their light look on light pages and follow the palette here */
+[data-bs-theme=dark] .table-light {
+    --bs-table-color: var(--nv-text);
+    --bs-table-bg: var(--nv-surface-muted);
+    --bs-table-border-color: var(--nv-border);
+    --bs-table-striped-bg: var(--nv-hover-bg);
+    --bs-table-hover-bg: var(--nv-hover-bg);
+    --bs-table-hover-color: var(--nv-heading);
+    color: var(--nv-text);
+    border-color: var(--nv-border);
+}
+
+[data-bs-theme=dark] .btn-light {
+    --bs-btn-color: var(--nv-text);
+    --bs-btn-bg: var(--nv-surface-muted);
+    --bs-btn-border-color: var(--nv-border);
+    --bs-btn-hover-color: var(--nv-heading);
+    --bs-btn-hover-bg: var(--nv-hover-bg);
+    --bs-btn-hover-border-color: var(--nv-line-strong);
+}
+
+/* Hexagon texture behind the page content (layouts): its light strokes stand out on a dark page */
+[data-bs-theme=dark] #main > .content {
+    background-image: none;
+}

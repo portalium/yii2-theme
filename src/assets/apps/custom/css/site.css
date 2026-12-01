@@ -7,7 +7,37 @@ body {
 .btn {
   justify-content: center;
   align-items: center;
-  background: white;
+  background: var(--nv-surface, white) !important;
+  color: var(--nv-ink, black);
+}
+
+/* Bootstrap 5 has no btn-xs; grid action buttons (ActionColumn) use this size. */
+.btn-xs {
+  --bs-btn-padding-y: 2px;
+  --bs-btn-padding-x: 9px;
+}
+
+/* Toggle buttons (btn-check) must fill when selected; the .btn rule above would keep them white. */
+.btn-check:checked + .btn {
+  background: var(--bs-btn-active-bg) !important;
+  color: var(--bs-btn-active-color) !important;
+  border-color: var(--bs-btn-active-border-color) !important;
+}
+
+/* Pill radio groups: the default look of Html::radioList() and ActiveField::radioList() in this theme. */
+.nv-pill-radio .btn-check:not(:checked) + .btn:hover {
+  background: var(--nv-hover-bg, #f4f4f4) !important;
+  color: var(--bs-btn-color);
+}
+
+.nv-pill-radio.is-invalid ~ .invalid-feedback,
+.nv-pill-radio:has(.is-invalid) ~ .invalid-feedback,
+.has-error .nv-pill-radio ~ .invalid-feedback {
+  display: block;
+}
+
+.nv-pill-radio.is-invalid .btn-check:not(:checked) + .btn {
+  border-color: var(--bs-form-invalid-border-color);
 }
 
 #sidebar .btn {
@@ -15,147 +45,122 @@ body {
 }
 
 .bg-dark .nav-link.active {
-  background-color: #f5f5f5 !important;
-  color: #28a745 !important;
+  background-color: var(--nv-surface-muted, #f5f5f5) !important;
+  color: var(--nv-accent, #28a745) !important;
 }
 
 .bg-dark.nav-link.active:hover {
-  background-color: #f5f5f5 !important;
-  color: #28a745 !important;
+  background-color: var(--nv-surface-muted, #f5f5f5) !important;
+  color: var(--nv-accent, #28a745) !important;
 }
 
 .nav-link.active i.fa {
-  color: #28a745 !important;
+  color: var(--nv-accent, #28a745) !important;
 }
 .breadcrumb {
-  color: black !important;
+  color: var(--nv-ink, black) !important;
 }
 
 #sidebar ul li > a.nav-link.active {
-  border-color: #28a745 !important; /* Etkin bağlantının kenarlığını kırmızıya çevir */
+  border-color: var(--nv-accent, #28a745) !important; /* Etkin bağlantının kenarlığını kırmızıya çevir */
 }
 
 .form-check-input:checked {
-  background-color: #28a745;
-  border-color: #28a745;
+  background-color: var(--nv-accent, #28a745);
+  border-color: var(--nv-accent, #28a745);
 }
 
-.grid-view a.btn-info {
-  color: #4169e1 !important;
-}
 
-.grid-view a.btn-info:hover {
-  color: #4169e1 !important;
-  background: #f4f4f4 !important;
-}
 
 .btn-primary {
-  background: transparent;
-  color: black;
-  border: solid black 1px !important;
+  color: var(--nv-ink, black);
+  border: solid var(--nv-ink, black) 1px !important;
 }
 
-.grid-view a.btn-primary {
-  color: #4682b4 !important;
-  border: solid #4682b4 1px !important;
+
+.table {
+  vertical-align: middle;
 }
 
-.grid-view a.btn-primary:hover {
-  color: #4682b4 !important;
-  border: solid #4682b4 1px !important;
-  background: #f4f4f4 !important;
-}
-.actions a.btn-primary:hover {
-  background: #f4f4f4 !important;
-}
-.grid-view a.btn-warning {
-  color: black !important;
-  border: solid black 1px !important;
-}
-
-.grid-view a.bbtn-warning:hover {
-  color: black !important;
-  border: solid black 1px !important;
+.grid-view td {
+  align-content: center;
+  height: 100%;
 }
 
 .dd-handle button.btn-warning {
-  color: #4169e1;
-  border: solid #4169e1 1px !important;
+  color: var(--nv-royal, #4169e1);
+  border: solid var(--nv-royal, #4169e1) 1px !important;
 }
 
 .dd-handle button.btn-warning:hover {
   color: 4169e1;
-  border: solid #4169e1 1px !important;
+  border: solid var(--nv-royal, #4169e1) 1px !important;
   height: 22px;
 }
 
 .actions button.fa-expand:hover {
-  background: #f4f4f4 !important;
+  background: var(--nv-hover-bg, #f4f4f4) !important;
 }
 .actions button.fa-compress:hover {
-  background: #f4f4f4 !important;
+  background: var(--nv-hover-bg, #f4f4f4) !important;
 }
 
 .actions button.btn-primary:hover {
-  background: #f4f4f4 !important;
+  background: var(--nv-hover-bg, #f4f4f4) !important;
 }
 
 .fa-arrow-circle-right:before {
-  color: #4169e1;
+  color: var(--nv-royal, #4169e1);
 }
 
 /* dev-suit*/
 
 .breadcrumb-item::before {
-  color: black !important;
+  color: var(--nv-ink, black) !important;
 }
 
 .breadcrumb-item.active {
-  color: black !important;
+  color: var(--nv-ink, black) !important;
 }
 
 .btn:hover {
-  background: #f4f4f4 !important; /* Hover durumda arkaplan rengi */
-  color: black !important; /* Hover durumda metin rengi */
+  background: var(--nv-hover-bg, #f4f4f4) !important; /* Hover durumda arkaplan rengi */
+  color: var(--nv-ink, black) !important; /* Hover durumda metin rengi */
 }
 .btn-success {
-  background: transparent;
-  color: green;
-  border: solid green 1px;
+  color: var(--nv-success, green);
+  border: solid var(--nv-success, green) 1px;
   /* margin-right: 5px; */
-  background: white !important;
 }
 .btn-success:hover {
-  background: #f4f4f4 !important; /* Hover durumda arkaplan rengi */
-  color: green !important; /* Hover durumda metin rengi */
-  border: solid green 1px; /* Hover durumda kenar rengi */
+  background: var(--nv-hover-bg, #f4f4f4) !important; /* Hover durumda arkaplan rengi */
+  color: var(--nv-success, green) !important; /* Hover durumda metin rengi */
+  border: solid var(--nv-success, green) 1px; /* Hover durumda kenar rengi */
 }
 .fa-arrow-right {
-  color: green;
+  color: var(--nv-success, green);
 }
 
 .table-striped.btn-warning {
-  border: black !important;
+  border: var(--nv-ink, black) !important;
 }
 
 .fa-align-justify {
-  color: black !important;
+  color: var(--nv-ink, black) !important;
 }
 
 .btn-warning {
-  background: transparent;
-  color: #ffc107;
+  color: var(--nv-warning, #ffc107);
   /* margin-right: 5px; */
-  background: white !important;
-  border: solid #ffc107 1px !important;
+  border: solid var(--nv-warning, #ffc107) 1px !important;
 }
 .btn-warning:hover {
-  background: #f4f4f4 !important; /* Hover durumda arkaplan rengi ghostwhite */
-  color: #ffc107 !important; /* Hover durumda metin rengi siyah */
-  border: solid #ffc107 1px !important; /* Hover durumda çerçeve rengi turuncu */
+  background: var(--nv-hover-bg, #f4f4f4) !important; /* Hover durumda arkaplan rengi ghostwhite */
+  color: var(--nv-warning, #ffc107) !important; /* Hover durumda metin rengi siyah */
+  border: solid var(--nv-warning, #ffc107) 1px !important; /* Hover durumda çerçeve rengi turuncu */
 }
 .dropdown-menu.show .dropdown-item.active {
-  background-color: #dcdcdc !important;
+  background-color: var(--nv-active-bg, #dcdcdc) !important;
 }
 
 .dropdown-menu[data-bs-popper] {
@@ -164,39 +169,37 @@ body {
 }
 
 .btn:hover {
-  background-color: #f4f4f4 !important;
-  color: black;
+  background-color: var(--nv-hover-bg, #f4f4f4) !important;
+  color: var(--nv-ink, black);
 }
 
 .btn-info {
-  background: transparent;
   border: solid 1px !important;
-  color: #17a2b8 !important;
+  color: var(--nv-info, #17a2b8) !important;
 }
 .btn-info:hover {
-  background: #f4f4f4 !important;
-  color: black !important;
+  background: var(--nv-hover-bg, #f4f4f4) !important;
+  color: var(--nv-info-hover, #25cff2) !important;
 }
 
 .btn-danger {
-  background: transparent;
-  color: red !important;
-  border: solid red 1px !important;
+  color: var(--nv-danger, red) !important;
+  border: solid var(--nv-danger, red) 1px !important;
 }
 .btn-danger:hover {
-  background: #f4f4f4 !important; /* Hover durumda arkaplan rengi ghostwhite */
-  color: red !important; /* Hover durumda metin rengi siyah */
-  border: solid red 1px !important; /* Hover durumda çerçeve rengi turuncu */
+  background: var(--nv-hover-bg, #f4f4f4) !important; /* Hover durumda arkaplan rengi ghostwhite */
+  color: var(--nv-danger, red) !important; /* Hover durumda metin rengi siyah */
+  border: solid var(--nv-danger, red) 1px !important; /* Hover durumda çerçeve rengi turuncu */
 }
 .table a {
-  color: black;
+  color: var(--nv-ink, black);
 }
 
 .dd-handle .btn-primary {
-  border: 1px solid #1b8bb4 !important;
+  border: 1px solid var(--nv-teal, #1b8bb4) !important;
 }
 .dd-handle .btn-warning {
-  border: 1px solid black !important;
+  border: 1px solid var(--nv-ink, black) !important;
 }
 .btn-danger.fa-times {
   color: red, i !important;
@@ -206,8 +209,8 @@ body {
   color: red;
 }
 .dd-handle.fa-arrows:hover {
-  background: #f4f4f4 !important;
-  color: black !important;
+  background: var(--nv-hover-bg, #f4f4f4) !important;
+  color: var(--nv-ink, black) !important;
 }
 .fa-arrow-left:before {
   color: red;
@@ -216,40 +219,30 @@ body {
 .fa-edit:before,
 .fa-pencil-square-o:before {
   content: "\f044";
-  color: #1b8bb4 !important;
+  color: var(--nv-teal, #1b8bb4) !important;
 }
 .dd-handle:hover {
-  color: black !important;
+  color: var(--nv-ink, black) !important;
 }
 .nav-link {
-  color: black !important;
+  color: var(--nv-ink, black) !important;
 }
-
-
-.placement[data-bs-placement="top-to-bottom"] i{
-
-  display: block;
-
- 
-}
-
-
 .nav-link:hover {
-  color: black !important;
-  background-color: #f4f4f4;
+  color: var(--nv-ink, black) !important;
+  background-color: var(--nv-hover-bg, #f4f4f4);
 }
 
 .nav-pills {
   /* margin-right: 0.9rem !important;
   margin-left: 0.5rem !important; */
-  padding: 10px 14.3px;
+  padding: 5px 14.3px;
 }
 #sidebar .me-lg-0 {
   margin-top: 0.5rem;
   border-top: 2;
 }
 .dropdown-toggle.nav-link {
-  color: #082b36 !important;
+  color: var(--nv-nav-toggle, #082b36) !important;
 }
 
 .wrap {
@@ -264,10 +257,16 @@ body {
 }
 
 .footer {
-  height: 60px;
-  background-color: #f5f5f5;
-  border-top: 1px solid #ddd;
-  padding-top: 20px;
+  height: 40px !important;
+  background-color: var(--nv-surface-muted, #f5f5f5);
+  border-top: 1px solid var(--nv-line, #ddd);
+}
+
+.footer .cover {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .jumbotron {
@@ -276,7 +275,7 @@ body {
 }
 
 .jumbotron .btn {
-  font-size: 21px;
+  font-size: var(--nv-text-2xl, 20px);
   padding: 14px 24px;
 }
 
@@ -334,20 +333,20 @@ a.desc:after {
 .hint-block {
   display: block;
   margin-top: 5px;
-  color: #999;
+  color: var(--nv-hint, #999);
 }
 
 .dropdown-item.active,
 .dropdown-item:active {
   color: black var(--bs-dropdown-link-active-color) !important;
   text-decoration: none !important;
-  background-color: #f3f3f3 !important;
+  background-color: var(--nv-press-bg, #f3f3f3) !important;
 }
 
 .error-summary {
-  color: #a94442;
-  background: #fdf7f7;
-  border-left: 3px solid #eed3d7;
+  color: var(--nv-error-text, #a94442);
+  background: var(--nv-error-bg, #fdf7f7);
+  border-left: 3px solid var(--nv-error-line, #eed3d7);
   padding: 10px 20px;
   margin: 0 0 15px 0;
 }
@@ -438,17 +437,17 @@ input:checked + .slider:before {
 }
 
 .nav-link {
-  color: black;
+  color: var(--nv-ink, black);
 }
 
 .page-link.active,
 .active > .page-link {
-  background-color: #7ed957 !important;
-  border-color: #7ed957 !important;
-  color: white !important;
+  background-color: var(--nv-brand, #7ed957) !important;
+  border-color: var(--nv-brand, #7ed957) !important;
+  color: var(--nv-on-brand, white) !important;
 }
 .page-link {
-  color: black !important;
+  color: var(--nv-ink, black) !important;
 }
 
 .col-form-label {
@@ -464,11 +463,7 @@ input:checked + .slider:before {
 }
 
 .card-title {
-  font-size: medium;
-}
-
-.card-header {
-  font-size: medium;
+  font-size: inherit;
 }
 
 .fa {
@@ -497,7 +492,7 @@ input:checked + .slider:before {
 }
 
 .panel-title .actions {
-  font-size: 13px;
+  font-size: var(--nv-text-base, 13px);
 }
 
 
@@ -508,7 +503,7 @@ input:checked + .slider:before {
 
 .panel-title button:has(img),
 .panel-title a:has(img) {
-  font-size: 10px;
+  font-size: var(--nv-text-xs, 11px);
   /* display: flex; */
 }
 
@@ -525,6 +520,10 @@ input:checked + .slider:before {
   margin-left: 12px;
 }
 
+.no-margin .modal-title {
+  margin-left: 0 !important;
+}
+
 .form-group {
   width: 100%;
 }
@@ -539,4 +538,14 @@ input:checked + .slider:before {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+
+.btn:disabled, .btn.disabled, fieldset:disabled .btn {
+  color: var(--nv-disabled, gray);
+  border-color: var(--nv-ink, black);
+  background-color: var(--nv-surface, white) !important;
+}
+
+.pagination {
+  margin-bottom: 0 !important;
 }

@@ -161,8 +161,10 @@
 /* Phone and tablet header: the collapsed top menu is one row of items whose
    dropdowns open below the row, over the page */
 @media (max-width: 991.98px) {
+  /* the button is d-flex; line-height: inherit keeps it as tall as the sidebar button */
   #navbar [data-bs-target="#navbarSupportedContent"] i {
     color: var(--menu-text);
+    line-height: inherit;
   }
 
   #navbarSupportedContent {

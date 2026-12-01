@@ -1,0 +1,108 @@
+/*
+ * Typography: the single place for the Suite type scale (rules: visu CLAUDE.md "Typography").
+ * Change a size or the font here and every page follows. The root stays at 13px (site.css: font-size: small),
+ * so Bootstrap's em/rem sizes would land off the scale; every size below is pinned in px.
+ */
+:root {
+    /* Font families. Text never names a font; it inherits these. */
+    --nv-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --nv-font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --bs-body-font-family: var(--nv-font-sans);
+    --bs-font-sans-serif: var(--nv-font-sans);
+    --bs-font-monospace: var(--nv-font-mono);
+
+    /* Scale: 11 12 13 14 16 18 20 24 32 px (48px icons only). Nothing smaller than 11px. */
+    --nv-text-xs: 11px;
+    --nv-text-sm: 12px;
+    --nv-text-base: 13px;
+    --nv-text-md: 14px;
+    --nv-text-lg: 16px;
+    --nv-text-xl: 18px;
+    --nv-text-2xl: 20px;
+    --nv-text-3xl: 24px;
+    --nv-text-4xl: 32px;
+    --nv-icon-xl: 48px;
+
+    /* Roles */
+    --nv-h1: var(--nv-text-4xl);
+    --nv-h2: var(--nv-text-3xl);
+    --nv-h3: var(--nv-text-2xl);
+    --nv-h4: var(--nv-text-xl);
+    --nv-h5: var(--nv-text-lg);
+    --nv-h6: var(--nv-text-base);
+    --nv-small: var(--nv-text-xs);
+    --nv-lead: var(--nv-text-lg);
+    --nv-card-header: var(--nv-text-lg);
+    --nv-stat-title: var(--nv-text-base);
+    --nv-stat-value: var(--nv-text-4xl);
+    --nv-stat-icon: var(--nv-icon-xl);
+}
+
+/* Bootstrap shrinks h1-h4 on narrow screens; keep that, on the same scale. */
+@media (max-width: 767.98px) {
+    :root {
+        --nv-h1: var(--nv-text-3xl);
+        --nv-h2: var(--nv-text-2xl);
+        --nv-h3: var(--nv-text-xl);
+        --nv-h4: var(--nv-text-lg);
+    }
+}
+
+h1, .h1 { font-size: var(--nv-h1); }
+h2, .h2 { font-size: var(--nv-h2); }
+h3, .h3 { font-size: var(--nv-h3); }
+h4, .h4 { font-size: var(--nv-h4); }
+h5, .h5 { font-size: var(--nv-h5); }
+h6, .h6 { font-size: var(--nv-h6); }
+
+.fs-1 { font-size: var(--nv-h1) !important; }
+.fs-2 { font-size: var(--nv-h2) !important; }
+.fs-3 { font-size: var(--nv-h3) !important; }
+.fs-4 { font-size: var(--nv-h4) !important; }
+.fs-5 { font-size: var(--nv-h5) !important; }
+.fs-6 { font-size: var(--nv-h6) !important; }
+
+.lead { font-size: var(--nv-lead); }
+
+.card-header { font-size: var(--nv-card-header); }
+
+.small,
+small,
+.form-text {
+    font-size: var(--nv-small);
+}
+
+.form-text code,
+.small code,
+small code {
+    font-size: inherit;
+}
+
+.input-group-sm > .form-control,
+.input-group-sm > .form-select,
+.input-group-sm > .input-group-text,
+.input-group-sm > .btn {
+    font-size: var(--nv-small);
+}
+
+.pagination-sm { --bs-pagination-font-size: var(--nv-small); }
+.toast { --bs-toast-font-size: var(--nv-small); }
+.progress { --bs-progress-font-size: var(--nv-small); }
+.badge { --bs-badge-font-size: var(--nv-small); }
+
+.btn-sm,
+.btn-group-sm > .btn {
+    --bs-btn-font-size: var(--nv-small);
+}
+
+.btn-lg,
+.btn-group-lg > .btn {
+    --bs-btn-font-size: var(--nv-text-lg);
+}
+
+.tooltip { --bs-tooltip-font-size: var(--nv-small); }
+
+.popover {
+    --bs-popover-font-size: var(--nv-small);
+    --bs-popover-header-font-size: var(--nv-text-base);
+}

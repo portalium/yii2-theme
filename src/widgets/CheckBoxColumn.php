@@ -3,7 +3,7 @@ namespace portalium\theme\widgets;
 
 class CheckBoxColumn extends \yii\grid\CheckboxColumn
 {
-    public function init()
+    public function init(): void
     {
         parent::init();
     }

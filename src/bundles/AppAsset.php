@@ -17,6 +17,7 @@ class AppAsset extends AssetBundle
 
     public $css = [
         'apps/custom/css/site.css',
+        'apps/custom/css/typography.css',
         'apps/custom/css/custom.css',
         'apps/bootstrap/css/dashboard.css',
         'apps/bootstrap/css/sidebar.css',
@@ -36,6 +37,10 @@ class AppAsset extends AssetBundle
 
     public $jsOptions = [
         'position' => \yii\web\View::POS_HEAD
+    ];
+
+    public $cssOptions = [
+        'appendTimestamp' => true,
     ];
 
     public function init()

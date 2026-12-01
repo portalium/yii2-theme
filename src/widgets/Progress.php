@@ -3,7 +3,7 @@ namespace portalium\theme\widgets;
 
 class Progress extends \portalium\bootstrap5\Progress
 {
-    public function init()
+    public function init(): void
     {
         parent::init();
     }

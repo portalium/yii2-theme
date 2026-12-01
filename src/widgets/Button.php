@@ -3,7 +3,7 @@ namespace portalium\theme\widgets;
 
 class Button extends \portalium\bootstrap5\Button
 {
-    public function init()
+    public function init(): void
     {
         parent::init();
     }

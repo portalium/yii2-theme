@@ -13,7 +13,7 @@ class MainAsset extends AssetBundle
     ];
 
 
-    public function init()
+    public function init(): void
     {
         parent::init();
     }

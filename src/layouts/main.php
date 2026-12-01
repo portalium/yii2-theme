@@ -24,16 +24,24 @@ IconAsset::register($this);
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>">
+<?= Yii::$app->colorMode->openHtml($this->params['colorMode'] ?? null) ?>
 
 <head>
     <meta charset="<?= Yii::$app->charset ?>">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" type="image/*" href="<?= $this->getAssetManager()->getBundle(IconAsset::class)->baseUrl ?>/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= $this->getAssetManager()->getBundle(IconAsset::class)->baseUrl ?>/apple-touch-icon.png">
+
     <?= Html::csrfMetaTags() ?>
     <title><?= Yii::$app->setting->getValue('app::title') . ' - ' . Html::encode($this->title) ?></title>
-    <?php $this->head() ?>
+    <?php
+    $this->head();
+    $this->registerCss(
+        ".content--with-bg { background-image: url('" .
+            $this->getAssetManager()->getBundle(AppAsset::class)->baseUrl . "/images/bg-10.png'); }"
+    );
+    ?>
 </head>
 
 <body>
@@ -49,7 +57,7 @@ IconAsset::register($this);
         <?= $this->render(
             '_header.php'
         ) ?>
-        <div class="content">
+        <div class="content content--with-bg">
             <div class="cover">
                 <nav class='bread' style="--bs-breadcrumb-divider: '>';" aria-label="breadcrumb">
                     <?= Breadcrumbs::widget([
@@ -61,7 +69,7 @@ IconAsset::register($this);
                 <?php
                 Pjax::begin([
                     'id' => 'pjax-flash-message',
-                    'timeout' => 30000
+                    'timeout' => 2000
                 ]);
                 ?>
                 <?= FlashMessage::widget() ?>
@@ -72,9 +80,9 @@ IconAsset::register($this);
             </div>
         </div>
         <footer class="footer">
-            <div class="cover">
-                <p class="pull-left px-3">&copy; <?= date("Y") ?> </p>
-                <p class="pull-right px-3">DigiNova</p>
+            <div class="cover footer-cover">
+                <p class="pull-left px-3 mb-0">&copy; <?= date("Y") ?> </p>
+                <p class="pull-right px-3 mb-0">DigiNova</p>
             </div>
         </footer>
     </div>

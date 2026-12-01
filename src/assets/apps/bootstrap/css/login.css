@@ -1,17 +1,12 @@
 .fixed-menu-button {
+    position: absolute;
     top: 10px;
-    position: absolute; 
-    right: 0; 
-    margin-right: 5px;
+    left: 10px;
 }
 
 .logo-login {
     display: flex!important;
-    margin-left: 0!important;
-}
-
-.mobile-logo {
-    margin-left: 5px !important;
+    /* margin-left: 0!important; */
 }
 
 .login-bar-width {
