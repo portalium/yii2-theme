@@ -27,9 +27,9 @@ class GridView extends \portalium\grid\GridView
         }
 
         if (strpos($this->layout, '{pagesizer}{pager}') !== false) {
-            $this->layout = str_replace('{pagesizer}{pager}', '<div class="d-flex">{pagesizer}{pager}</div>', $this->layout);
+            $this->layout = str_replace('{pagesizer}{pager}', '<div class="d-flex align-items-center gap-2">{pagesizer}{pager}</div>', $this->layout);
         } else {
-            $this->layout = str_replace('{pager}', '<div class="d-flex">{pager}</div>', $this->layout);
+            $this->layout = str_replace('{pager}', '<div class="d-flex align-items-center gap-2">{pager}</div>', $this->layout);
         }
     }
 }
