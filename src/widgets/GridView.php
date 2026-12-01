@@ -7,7 +7,7 @@ use Yii;
 class GridView extends \portalium\grid\GridView
 {
 
-    public function init()
+    public function init(): void
     {
         parent::init();
         $this->layout = "<div class='table-responsive'>{items}</div>"

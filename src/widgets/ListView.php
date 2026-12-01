@@ -6,7 +6,7 @@ class ListView extends \portalium\widgets\ListView
 {
     public $showFooter = true;
     public $customLayout = false;
-    public function init()
+    public function init(): void
     {
         parent::init();
 
