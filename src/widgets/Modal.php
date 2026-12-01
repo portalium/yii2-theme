@@ -1,9 +1,12 @@
 <?php
+
 namespace portalium\theme\widgets;
 
 class Modal extends \portalium\bootstrap5\Modal
 {
-    public function init()
+    public $centerVertical = true;
+
+    public function init(): void
     {
         parent::init();
     }

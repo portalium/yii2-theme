@@ -1,0 +1,116 @@
+/*
+ * Color mode tokens (docs/koyu-tema-plani.md).
+ * Prefer Bootstrap's own variables (--bs-body-bg, --bs-border-color, ...); these cover what Bootstrap lacks.
+ * Light values are the colors the theme used before dark mode, so light pages do not change.
+ * Dark palette: green-tinted neutrals, approved 2026-10-30 (variant B).
+ */
+:root {
+    --nv-page-bg: #fafafa;
+    --nv-surface: #ffffff;
+    --nv-surface-muted: #f5f5f5;
+    --nv-border: #e5e7eb;
+    --nv-hover-bg: #f4f4f4;
+    --nv-text: #212529;
+    --nv-heading: #111827;
+    --nv-muted: #6c757d;
+    --nv-shadow: rgba(0, 0, 0, .06);
+    --nv-brand: #7ed957;
+    --nv-brand-strong: #6cbc2d;
+    --nv-on-brand: #ffffff;
+    --nv-success: #008000;
+    --nv-warning: #ffc107;
+    --nv-info: #17a2b8;
+    --nv-danger: #ff0000;
+    --nv-input-bg: #ffffff;
+    --nv-input-border: #dee2e6;
+    --nv-ink: #000000;
+    --nv-line: #dddddd;
+    --nv-line-strong: #cccccc;
+    --nv-hint: #999999;
+    --nv-accent: #28a745;
+    --nv-active-bg: #dcdcdc;
+    --nv-press-bg: #f3f3f3;
+    --nv-nav-toggle: #082b36;
+    --nv-royal: #4169e1;
+    --nv-teal: #1b8bb4;
+    --nv-info-hover: #25cff2;
+    --nv-disabled: #808080;
+    --nv-error-text: #a94442;
+    --nv-error-bg: #fdf7f7;
+    --nv-error-line: #eed3d7;
+    --nv-tab-text: #333333;
+}
+
+:root[data-bs-theme=dark] {
+    --nv-page-bg: #131714;
+    --nv-surface: #1a1f1c;
+    --nv-surface-muted: #222824;
+    --nv-border: #2f3732;
+    --nv-hover-bg: #252c27;
+    --nv-text: #dfe5e0;
+    --nv-heading: #f1f5f2;
+    --nv-muted: #98a39b;
+    --nv-shadow: rgba(0, 0, 0, .4);
+    --nv-brand: #7ed957;
+    --nv-brand-strong: #8fdc6b;
+    --nv-on-brand: #10210b;
+    --nv-success: #7ed957;
+    --nv-warning: #ffc94d;
+    --nv-info: #5fd0e6;
+    --nv-danger: #ff7b7b;
+    --nv-input-bg: #151916;
+    --nv-input-border: #3a433d;
+    --nv-ink: #dfe5e0;
+    --nv-line: #2f3732;
+    --nv-line-strong: #3a433d;
+    --nv-hint: #8c988f;
+    --nv-accent: #8fdc6b;
+    --nv-active-bg: #2f3732;
+    --nv-press-bg: #252c27;
+    --nv-nav-toggle: #dfe5e0;
+    --nv-royal: #8aa8ff;
+    --nv-teal: #5fd0e6;
+    --nv-info-hover: #8fe3f2;
+    --nv-disabled: #7d877f;
+    --nv-error-text: #ff9b9b;
+    --nv-error-bg: #3a1a1a;
+    --nv-error-line: #5c2b2b;
+    --nv-tab-text: #dfe5e0;
+
+    /* Top menu (sidebar.css defines these on :root) */
+    --menu-bg: #1a1f1c;
+    --menu-surface: #1a1f1c;
+    --menu-text: #dfe5e0;
+    --menu-muted: #98a39b;
+    --menu-hover: #252c27;
+    --menu-active-bg: #2f3732;
+    --menu-active-text: #f1f5f2;
+    --menu-line: #2f3732;
+    --menu-border: #2f3732;
+
+    /* Bootstrap's own dark values follow the same palette */
+    --bs-body-bg: #1a1f1c;
+    --bs-body-color: #dfe5e0;
+    --bs-emphasis-color: #f1f5f2;
+    --bs-secondary-color: #98a39b;
+    --bs-secondary-bg: #222824;
+    --bs-tertiary-bg: #1e2420;
+    --bs-border-color: #2f3732;
+    --bs-heading-color: #f1f5f2;
+    --bs-body-bg-rgb: 26, 31, 28;
+    --bs-body-color-rgb: 223, 229, 224;
+    --bs-emphasis-color-rgb: 241, 245, 242;
+    --bs-secondary-bg-rgb: 34, 40, 36;
+    --bs-tertiary-bg-rgb: 30, 36, 32;
+}
+
+/* Side menu (sidebar.css defines these on #sidebar, so they are overridden there) */
+[data-bs-theme=dark] #sidebar {
+    --sidebar-bg: #0f1311;
+    --sidebar-text: #d4ddd6;
+    --sidebar-muted: #8c988f;
+    --sidebar-hover: #1c231e;
+    --sidebar-active-bg: #1d3322;
+    --sidebar-active-text: #8fdc6b;
+    --sidebar-line: #232a25;
+}

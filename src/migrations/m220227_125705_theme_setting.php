@@ -75,7 +75,7 @@ class m220227_125705_theme_setting extends Migration
             'label' => 'Side Menu Default Status (Desktop)',
             'value' => '',
             'type' => Form::TYPE_RADIOLIST,
-            'config' => json_encode(['' => 'Show', 'active' => 'Hide'])
+            'config' => json_encode(['' => 'Hide', 'active' => 'Show'])
         ]);
 
         $this->insert(SiteModule::$tablePrefix . 'setting', [

@@ -9,6 +9,8 @@ use portalium\site\widgets\FlashMessage;
 use portalium\theme\widgets\Breadcrumbs;
 use portalium\site\widgets\Brand;
 use portalium\menu\widgets\Nav;
+use portalium\workspace\widgets\WorkspaceSwitcher;
+use portalium\site\widgets\AccountCard;
 use portalium\theme\bundles\IconAsset;
 use yii\widgets\Pjax;
 
@@ -17,7 +19,7 @@ IconAsset::register($this);
 ?>
 <?php $this->beginPage(); ?>
 <!doctype html>
-<html lang="en">
+<?= Yii::$app->colorMode->openHtml($this->params['colorMode'] ?? null) ?>
 
 <head>
     <meta charset="utf-8">
@@ -25,10 +27,11 @@ IconAsset::register($this);
     <meta name="description" content="">
     <meta name="author" content="Uğur YILDIZ, Portalium Contributors">
     <link rel="icon" type="image/*" href="<?= $this->getAssetManager()->getBundle(IconAsset::class)->baseUrl ?>/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="<?= $this->getAssetManager()->getBundle(IconAsset::class)->baseUrl ?>/apple-touch-icon.png">
+
     <?= Html::csrfMetaTags() ?>
     <title><?= Yii::$app->setting->getValue('app::title') . ' - ' . Html::encode($this->title) ?></title>
     <?php $this->head(); ?>
-
 </head>
 
 <body>
@@ -68,12 +71,26 @@ IconAsset::register($this);
                     ?>
                 </a>
             </div>
+            <?php if (class_exists(WorkspaceSwitcher::class) && Yii::$app->has('workspace')) : ?>
+                <div class="sidebar-workspace">
+                    <?= WorkspaceSwitcher::widget() ?>
+                    <?php // widgets the app puts under the workspace card (e.g. credits left) ?>
+                    <?php foreach (Yii::$app->params['sidebarWorkspaceWidgets'] ?? [] as $widget) : ?>
+                        <?= $widget::widget() ?>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
             <ul class="list-unstyled components" closed-display-style="<?= Yii::$app->setting->getValue("theme::menu_closed") ?>">
                 <?= Nav::widget([
                     "id" => Yii::$app->setting->getValue("theme::menu_side"),
                     "options" => ["class" => "nav nav-pills flex-column"],
                 ]) ?>
             </ul>
+            <?php if (class_exists(AccountCard::class)) : ?>
+                <div class="sidebar-account">
+                    <?= AccountCard::widget() ?>
+                </div>
+            <?php endif; ?>
         </nav>
 
         <!-- Page Content  -->
@@ -84,9 +101,20 @@ IconAsset::register($this);
                         <button type="button" id="sidebar-collapse-mobile" class="btn btn-dark mobile-show">
                             <i class="fa fa-align-justify"></i>
                         </button>
-                        <div class="title-desktop"><?= Html::encode(
-                                                        $this->title
-                                                    ) ?></div>
+                        <?php
+                        if ($this->title !== null || $this->title !== "") {
+                        ?>
+                            <div class="title-desktop"><?= Html::encode(
+                                                            $this->title
+                                                        ) ?></div>
+                        <?php
+                        } else {
+                        ?>
+                            <div class="empty-title"></div>
+                        <?php
+                        }
+                        ?>
+
                         <a class="m-auto logo mobile-logo" href="<?= Yii
                                                                         ::$app->homeUrl ?>">
                             <?= Brand::widget([
@@ -107,7 +135,7 @@ IconAsset::register($this);
                                     "options" => [
                                         "class" =>
                                         "nav nav-pills flex-shrink-0 dropdown mobile-column direction",
-                                    ], 
+                                    ],
                                 ]) ?>
                             </ul>
                         </div>
@@ -128,7 +156,7 @@ IconAsset::register($this);
                 <?php
                 Pjax::begin([
                     'id' => 'pjax-flash-message',
-                    'timeout' => 30000
+                    'timeout' => 2000
                 ]);
                 ?>
                 <?= FlashMessage::widget() ?>
@@ -138,8 +166,10 @@ IconAsset::register($this);
                 <?= $content ?>
             </div>
             <footer class="footer">
-                <p class="pull-left px-3">&copy; <?= date("Y") ?> </p>
-                <p class="pull-right px-3">DigiNova</p>
+                <div class="cover footer-cover">
+                    <p class="pull-left px-3 mb-0">&copy; <?= date("Y") ?> </p>
+                    <p class="pull-right px-3 mb-0">DigiNova</p>
+                </div>
             </footer>
         </div>
     </div>

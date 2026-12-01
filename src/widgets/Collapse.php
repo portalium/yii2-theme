@@ -3,7 +3,7 @@ namespace portalium\theme\widgets;
 
 class Collapse extends \portalium\bootstrap5\Collapse
 {
-    public function init()
+    public function init(): void
     {
         parent::init();
     }

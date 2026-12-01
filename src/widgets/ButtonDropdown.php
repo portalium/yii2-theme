@@ -3,7 +3,7 @@ namespace portalium\theme\widgets;
 
 class ButtonDropdown extends \portalium\bootstrap5\ButtonDropdown
 {
-    public function init()
+    public function init(): void
     {
         parent::init();
     }

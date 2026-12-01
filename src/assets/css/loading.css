@@ -1,0 +1,68 @@
+.loader-logo {
+    width: fit-content;
+    font-size: var(--nv-text-4xl, 32px);
+    letter-spacing: 5px;
+    font-family: inherit;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #0000;
+    -webkit-text-stroke: 1px #7ed957;
+    background:
+        radial-gradient(0.71em at 50% 1em, #7ed957 99%, #0000 101%) calc(50% - 1em) 1em/2em 200% repeat-x text,
+        radial-gradient(0.71em at 50% -0.5em, #0000 99%, #7ed957 101%) 50% 1.5em/2em 200% repeat-x text;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation:
+        l10-0 .8s linear infinite alternate,
+        l10-1 4s linear infinite;
+    margin: 0 auto;
+}
+
+.loader-logo:before {
+    content: "Loading";
+}
+
+.loading-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #cbd5e1, transparent);
+}
+
+.loading-message {
+    margin-right: 0px;
+    float: right;
+    width: 100% !important;
+    height: auto !important;
+    color: black;
+    margin-bottom: 5px;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    max-height: 60px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+@keyframes l10-0 {
+    to {
+        background-position-x: 50%, calc(50% + 1em);
+    }
+}
+
+@keyframes l10-1 {
+    to {
+        background-position-y: -.5em, 0;
+    }
+}

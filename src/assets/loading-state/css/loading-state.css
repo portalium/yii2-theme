@@ -1,0 +1,130 @@
+/*
+ * Standard loading states (see docs/loading-standard.md).
+ *
+ *   Page      the theme's Loading widget (window.showLoading / hideLoading): a whole-screen wait.
+ *   Region    .nv-loading inside a panel, side panel, card or tab while its content is fetched;
+ *             .nv-busy on a container that already shows content and is being refreshed (veil + spinner on top).
+ *   Button    .nv-btn-busy on the button that sent a form or request: same size, spinner instead of the text.
+ *   Inline    .nv-spinner (+ .nv-spinner-sm) next to a short text or a field.
+ *
+ * Colors come from the theme tokens only, so light and dark mode both work.
+ */
+
+.nv-spinner {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--nv-border, #e5e7eb);
+    border-top-color: var(--nv-brand, #7ed957);
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: nv-spin 0.75s linear infinite;
+}
+
+.nv-spinner-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 2px;
+}
+
+/* Region: the content of a panel / section is on its way */
+
+.nv-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 120px;
+    padding: 24px 16px;
+    color: var(--nv-muted, #6c757d);
+    font-size: var(--nv-text-md, 14px);
+    text-align: center;
+}
+
+.nv-loading-inline {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 0;
+    padding: 8px 0;
+}
+
+/* Region already showing content that is being refreshed: a veil and a spinner over it */
+
+.nv-busy {
+    position: relative;
+    pointer-events: none;
+}
+
+.nv-busy > .nv-busy-veil {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--nv-muted, #6c757d);
+    font-size: var(--nv-text-md, 14px);
+}
+
+.nv-busy > .nv-busy-veil::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--nv-surface, #ffffff);
+    opacity: 0.7;
+}
+
+/* Button: keeps its size, the text gives way to a spinner */
+
+.btn.nv-btn-busy,
+button.nv-btn-busy {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.btn.nv-btn-busy > *,
+button.nv-btn-busy > * {
+    visibility: hidden;
+}
+
+.btn.nv-btn-busy::after,
+button.nv-btn-busy::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1rem;
+    height: 1rem;
+    margin: -0.5rem 0 0 -0.5rem;
+    border: 2px solid currentColor;
+    border-color: var(--nv-btn-spinner, var(--bs-btn-color, var(--nv-text, #212529)));
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: nv-spin 0.75s linear infinite;
+}
+
+/* icon-only buttons (btn fa fa-x): the icon is the text, hide it the same way */
+.btn.fa.nv-btn-busy::before {
+    visibility: hidden;
+}
+
+@keyframes nv-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nv-spinner,
+    .btn.nv-btn-busy::after,
+    button.nv-btn-busy::after {
+        animation-duration: 2s;
+    }
+}

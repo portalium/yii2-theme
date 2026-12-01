@@ -26,7 +26,7 @@
 .caption {
     float: left;
     display: inline-block;
-    font-size: 18px;
+    font-size: var(--nv-text-xl, 18px);
     line-height: 18px;
 }
 
@@ -50,14 +50,14 @@
 
 .caption i {
     color: #777;
-    font-size: 15px;
+    font-size: var(--nv-text-lg, 16px);
     font-weight: 300;
     margin-top: 3px;
 }
 
 .caption-subject {
     color: #666;
-    font-size: 16px;
+    font-size: var(--nv-text-lg, 16px);
     font-weight: 600;
 }
 
@@ -66,7 +66,7 @@
     margin: 0;
     line-height: 13px;
     color: #9eacb4;
-    font-size: 13px;
+    font-size: var(--nv-text-base, 13px);
     font-weight: 400;
 }
 
